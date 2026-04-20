@@ -2,6 +2,8 @@ const path = require("path");
 const fs = require("fs");
 const express = require("express");
 const ExcelJS = require("exceljs");
+const { google } = require("googleapis");
+const { GoogleAuth } = require("google-auth-library");
 const { readData, updateData, nextId, defaultMicronutrientRecommendations } = require("./db");
 
 const app = express();
@@ -12,6 +14,11 @@ const USDA_API_KEY = process.env.USDA_API_KEY || "DEMO_KEY";
 const USDA_USING_DEMO = !process.env.USDA_API_KEY;
 const completedDaysArchivePath = path.join(__dirname, "..", "data", "completed-days.json");
 const completedDaysWorkbookPath = path.join(__dirname, "..", "data", "calorie-counter-log.xlsx");
+
+// Google Sheets Configuration
+const GOOGLE_SHEETS_ENABLED = Boolean(process.env.GOOGLE_SHEETS_ENABLED);
+const GOOGLE_SHEETS_ID = process.env.GOOGLE_SHEETS_ID || "";
+const GOOGLE_SHEETS_CREDENTIALS = process.env.GOOGLE_SHEETS_CREDENTIALS ? JSON.parse(process.env.GOOGLE_SHEETS_CREDENTIALS) : null;
 const COMMON_FOODS = [
   {
     provider: "Built-in",
@@ -877,6 +884,35 @@ function buildAverageSummary(data, start, end, days, options = {}) {
       total: burnedTotals.total / divisor,
     },
   };
+}
+
+async function appendToGoogleSheet(rowData) {
+  if (!GOOGLE_SHEETS_ENABLED || !GOOGLE_SHEETS_ID || !GOOGLE_SHEETS_CREDENTIALS) {
+    console.log("[Google Sheets] Integration disabled or not configured");
+    return;
+  }
+
+  try {
+    const auth = new GoogleAuth({
+      credentials: GOOGLE_SHEETS_CREDENTIALS,
+      scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+    });
+
+    const sheets = google.sheets({ version: "v4", auth });
+
+    await sheets.spreadsheets.values.append({
+      spreadsheetId: GOOGLE_SHEETS_ID,
+      range: "Sheet1!A:H",
+      valueInputOption: "RAW",
+      requestBody: {
+        values: [rowData],
+      },
+    });
+
+    console.log("[Google Sheets] Row appended successfully");
+  } catch (error) {
+    console.error("[Google Sheets] Error appending row:", error.message);
+  }
 }
 
 function now() {
@@ -2060,6 +2096,22 @@ app.post("/api/days/complete", (req, res) => {
     .then(async () => {
       if (snapshotForExport) {
         await exportCompletedDaysWorkbook(snapshotForExport);
+      }
+    })
+    .then(async () => {
+      // Send to Google Sheets if enabled
+      if (GOOGLE_SHEETS_ENABLED && completed) {
+        const rowData = [
+          completed.date,
+          completed.intake.calories || 0,
+          completed.intake.protein || 0,
+          completed.intake.carbs || 0,
+          completed.intake.fats || 0,
+          completed.burned.total || 0,
+          completed.remaining.calories || 0,
+          completed.completed_at,
+        ];
+        await appendToGoogleSheet(rowData);
       }
     })
     .then(() => {
