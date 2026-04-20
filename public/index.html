@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calorie Counter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,0"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+
+    <header class="topbar">
+      <h1>Calorie Counter</h1>
+      <p>Track meals, macros, workouts, steps, and your daily progress</p>
+    </header>
+
+    <div class="app-shell">
+      <aside class="goal-sidebar">
+        <div class="sidebar-brand">
+          <p class="brand-mark">CC</p>
+          <div>
+            <h2>Calorie Desk</h2>
+            <p class="small-note">Personal nutrition analytics</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard Sections">
+          <a href="#quickDraftCard"><span class="material-symbols-rounded icon-inline" aria-hidden="true">dashboard</span>Overview</a>
+          <a href="#logMealsCard"><span class="material-symbols-rounded icon-inline" aria-hidden="true">restaurant_menu</span>Meal Logs</a>
+          <a href="#presetMealsCard"><span class="material-symbols-rounded icon-inline" aria-hidden="true">format_list_bulleted</span>Preset Meals</a>
+        </nav>
+
+        <div class="sidebar-panel weight-panel">
+          <h2><span class="material-symbols-rounded icon-inline" aria-hidden="true">monitor_weight</span>Log Weight</h2>
+          <p class="small-note">Optional progress tracker</p>
+
+          <div class="weight-stat-grid">
+            <div class="weight-stat-card">
+              <span>Current</span>
+              <strong id="currentWeightValue">-- kg</strong>
+            </div>
+            <div class="weight-stat-card">
+              <span>Goal</span>
+              <strong id="goalWeightValue">52.0 kg</strong>
+            </div>
+          </div>
+
+          <form id="weightForm" class="weight-form">
+            <label>
+              Today's Weight (kg)
+              <input name="weightKg" type="number" min="0" step="0.1" placeholder="e.g. 61.4" required />
+            </label>
+            <button type="submit" class="with-icon"><span class="material-symbols-rounded" aria-hidden="true">save</span>Save Weight</button>
+          </form>
+
+          <p id="weightLastUpdated" class="tiny-note">No weight logs yet</p>
+        </div>
+
+        <div class="sidebar-panel">
+        <h2><span class="material-symbols-rounded icon-inline" aria-hidden="true">flag</span>Daily Goals</h2>
+        <p class="small-note">Detached goal panel</p>
+        <form id="dailyGoalsForm" class="goal-sidebar-list" data-scope="daily">
+          <label class="sidebar-goal-item success">
+            <span>Calories</span>
+            <input name="calories" type="number" min="0" step="1" required />
+          </label>
+          <label class="sidebar-goal-item info">
+            <span>Protein</span>
+            <input name="protein" type="number" min="0" step="0.1" required />
+          </label>
+          <label class="sidebar-goal-item warning">
+            <span>Carbs</span>
+            <input name="carbs" type="number" min="0" step="0.1" required />
+          </label>
+          <label class="sidebar-goal-item fiber">
+            <span>Fiber</span>
+            <input name="fiber" type="number" min="0" step="0.1" required />
+          </label>
+          <label class="sidebar-goal-item sugar">
+            <span>Sugar</span>
+            <input name="sugar" type="number" min="0" step="0.1" required />
+          </label>
+          <label class="sidebar-goal-item fats">
+            <span>Fats</span>
+            <input name="fats" type="number" min="0" step="0.1" required />
+          </label>
+          <button type="submit" class="with-icon"><span class="material-symbols-rounded" aria-hidden="true">task_alt</span>Save Goals</button>
+        </form>
+        </div>
+
+        <div class="pro-card">
+          <p>Focus Mode</p>
+          <h3>Stay on target today</h3>
+          <span>Track meal intake and burn in one flow.</span>
+        </div>
+      </aside>
+
+      <main class="layout dashboard-grid">
+        <section id="quickDraftCard" class="card quick-card tile-span-12">
+          <div class="row-between">
+            <h2 class="section-subtitle">Quick Draft</h2>
+            <input id="summaryDate" type="date" />
+          </div>
+
+          <div class="quick-layout">
+            <div class="donut-wrap">
+              <div id="calorieDonut" class="donut donut-lg">
+                <div class="donut-center">
+                  <p class="donut-label">Intake</p>
+                  <p id="donutGoalValue" class="donut-value">0</p>
+                  <p class="donut-unit">kcal</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-stats">
+              <div class="math-strip">
+                <div class="math-stat">
+                  <p class="stat-label">Goal</p>
+                  <p><span id="adjustedGoalValue" class="stat-value">0</span> <span class="stat-unit">kcal</span></p>
+                </div>
+                <div class="math-stat">
+                  <p class="stat-label">Workout Burn</p>
+                  <p><span id="workoutBurnValue" class="stat-value">0</span> <span class="stat-unit">kcal</span></p>
+                </div>
+                <div class="math-stat">
+                  <p class="stat-label">Left</p>
+                  <p><span id="calorieLeftValue" class="stat-value">0</span> <span class="stat-unit">kcal</span></p>
+                </div>
+              </div>
+
+              <p class="math-formula">
+                Left = Goal (<span id="formulaGoalValue">0</span>) + Workout (<span id="formulaWorkoutValue">0</span>) + Steps (<span id="stepBurnValue">0</span>) - Intake (<span id="intakeCaloriesValue">0</span>)
+              </p>
+              <p id="periodCompareText" class="small-note">0% vs previous period</p>
+
+              <div class="segmented-control">
+                <button type="button" class="period-tab active" data-period="daily">Daily</button>
+                <button type="button" class="period-tab" data-period="weekly">Weekly</button>
+                <button type="button" class="period-tab" data-period="monthly">Monthly</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-donut-grid">
+            <article class="mini-donut-card">
+              <p>Carbs</p>
+              <div id="carbsDonut" class="donut donut-sm">
+                <div class="donut-center">
+                  <p id="carbsIntakeValue" class="donut-value-sm">0.0</p>
+                  <p class="donut-unit-sm">g</p>
+                </div>
+              </div>
+              <p id="carbsLeftText" class="mini-left">0 left</p>
+            </article>
+            <article class="mini-donut-card">
+              <p>Proteins</p>
+              <div id="proteinDonut" class="donut donut-sm donut-blue">
+                <div class="donut-center">
+                  <p id="proteinIntakeValue" class="donut-value-sm">0.0</p>
+                  <p class="donut-unit-sm">g</p>
+                </div>
+              </div>
+              <p id="proteinLeftText" class="mini-left">0 left</p>
+            </article>
+            <article class="mini-donut-card">
+              <p>Fats</p>
+              <div id="fatsDonut" class="donut donut-sm donut-orange">
+                <div class="donut-center">
+                  <p id="fatsIntakeValue" class="donut-value-sm">0.0</p>
+                  <p class="donut-unit-sm">g</p>
+                </div>
+              </div>
+              <p id="fatsLeftText" class="mini-left">0 left</p>
+            </article>
+            <article class="mini-donut-card">
+              <p>Sugar</p>
+              <div id="sugarDonut" class="donut donut-sm donut-pink">
+                <div class="donut-center">
+                  <p id="sugarIntakeValue" class="donut-value-sm">0.0</p>
+                  <p class="donut-unit-sm">g</p>
+                </div>
+              </div>
+              <p id="sugarLeftText" class="mini-left">0 left</p>
+            </article>
+          </div>
+
+          <div id="micronutrientGrid" class="micro-donut-grid"></div>
+        </section>
+
+      <section id="presetMealsCard" class="card tile-span-6 preset-card">
+        <h2 class="section-subtitle">Preset Meals</h2>
+        <form id="presetBuilderForm" class="grid-form three">
+          <label>Meal Name <input name="presetName" required /></label>
+          <label>
+            Ingredient
+            <input id="presetFoodSearch" type="text" placeholder="Search foods" autocomplete="off" />
+            <input id="presetFoodId" type="hidden" />
+            <div id="presetFoodResults" class="typeahead-results"></div>
+          </label>
+          <label>Quantity <input id="presetFoodQty" type="number" min="0.1" step="0.1" value="1" /></label>
+          <button type="button" id="addFoodToPresetBtn" class="with-icon"><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Ingredient</button>
+        </form>
+        <ul id="presetDraftList" class="chip-list"></ul>
+        <button id="savePresetBtn" class="primary with-icon"><span class="material-symbols-rounded" aria-hidden="true">bookmark_added</span>Save Preset Meal</button>
+        <div class="table-wrap top-gap">
+          <table>
+            <thead>
+              <tr>
+                <th>Preset</th>
+                <th>Cal</th>
+                <th>P</th>
+                <th>C</th>
+                <th>Sug</th>
+                <th>Fat</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="presetsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="presetEditor" class="preset-editor top-gap hidden">
+          <h3 class="section-subtitle">Edit Preset</h3>
+          <form id="presetEditForm" class="grid-form three">
+            <label>Preset Name <input id="editPresetName" required /></label>
+            <label>
+              Add Ingredient
+              <input id="editPresetFoodSearch" type="text" placeholder="Search foods" autocomplete="off" />
+              <input id="editPresetFoodId" type="hidden" />
+              <div id="editPresetFoodResults" class="typeahead-results"></div>
+            </label>
+            <label>Qty <input id="editPresetFoodQty" type="number" min="0.1" step="0.1" value="1" /></label>
+            <button type="button" id="addFoodToEditPresetBtn" class="with-icon"><span class="material-symbols-rounded" aria-hidden="true">playlist_add</span>Add Ingredient</button>
+          </form>
+
+          <div id="editPresetItems" class="edit-items"></div>
+          <div class="row-actions">
+            <button id="savePresetEditsBtn" type="button">Save Changes</button>
+            <button id="cancelPresetEditsBtn" class="ghost" type="button">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="logMealsCard" class="card tile-span-6 log-card">
+        <h2 class="section-subtitle">Log Meals</h2>
+        <form id="logForm" class="grid-form four">
+          <label>Date <input name="date" type="date" required /></label>
+          <label>Meal Type
+            <select name="mealType">
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+              <option>Snack</option>
+              <option>Meal</option>
+            </select>
+          </label>
+          <label>Source
+            <select name="sourceType" id="logSourceType">
+              <option value="food">Food</option>
+              <option value="preset">Preset Meal</option>
+            </select>
+          </label>
+          <label>
+            Item
+            <input id="logItemSearch" type="text" placeholder="Type to search items" autocomplete="off" />
+            <input type="hidden" name="sourceId" id="logSourceId" />
+            <div id="logItemResults" class="typeahead-results"></div>
+            <p id="selectedServingHint" class="tiny-note"></p>
+          </label>
+          <label>Quantity <input name="quantity" type="number" min="0.1" step="0.1" value="1" required /></label>
+          <button type="submit" class="with-icon"><span class="material-symbols-rounded" aria-hidden="true">add</span>Add Entry</button>
+        </form>
+
+        <h3 class="top-gap section-subtitle">Steps</h3>
+        <form id="stepsForm" class="grid-form three">
+          <label>Date <input name="date" type="date" required /></label>
+          <label>Step Count <input name="stepCount" type="number" min="0" step="1" required /></label>
+          <label>Calories Burned (optional override)
+            <input name="caloriesBurned" type="number" min="0" step="0.1" placeholder="Auto if blank" />
+          </label>
+          <button type="submit" class="with-icon"><span class="material-symbols-rounded" aria-hidden="true">directions_walk</span>Save Steps</button>
+        </form>
+
+        <p id="stepsSummary" class="small-note hidden"></p>
+
+        <div class="log-section-divider" aria-hidden="true"></div>
+
+        <div class="manual-food-toggle-wrap top-gap">
+          <input id="manualFoodToggle" class="toggle-input" type="checkbox" />
+          <label for="manualFoodToggle" class="toggle-pill" aria-controls="manualFoodPanel">
+            <span class="toggle-knob" aria-hidden="true"></span>
+            <span class="toggle-text">Manual Food Add</span>
+          </label>
+          <div id="manualFoodPanel" class="manual-food-panel">
+            <form id="foodForm" class="grid-form four">
+              <label>Name <input name="name" required /></label>
+              <label>Serving Size <input name="servingSize" placeholder="e.g. 1 cup, 100g" /></label>
+              <label>Calories <input name="calories" type="number" min="0" step="0.1" required /></label>
+              <label>Protein (g) <input name="protein" type="number" min="0" step="0.1" /></label>
+              <label>Carbs (g) <input name="carbs" type="number" min="0" step="0.1" /></label>
+              <label>Fiber (g) <input name="fiber" type="number" min="0" step="0.1" /></label>
+              <label>Sugar (g) <input name="sugar" type="number" min="0" step="0.1" /></label>
+              <label>Fats (g) <input name="fats" type="number" min="0" step="0.1" /></label>
+              <label>Cholesterol (mg) <input name="cholesterol" type="number" min="0" step="0.1" /></label>
+              <label>Potassium (mg) <input name="potassium" type="number" min="0" step="0.1" /></label>
+              <label>Sodium (mg) <input name="sodium" type="number" min="0" step="0.1" /></label>
+              <label>Calcium (mg) <input name="calcium" type="number" min="0" step="0.1" /></label>
+              <label>Iron (mg) <input name="iron" type="number" min="0" step="0.1" /></label>
+              <button type="submit" class="with-icon"><span class="material-symbols-rounded" aria-hidden="true">restaurant</span>Add Food</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="log-section-divider after-manual-food" aria-hidden="true"></div>
+
+        <h3 class="top-gap section-subtitle">Workout</h3>
+        <form id="workoutForm" class="grid-form four">
+          <label>Date <input name="date" type="date" required /></label>
+          <label>Type <input name="workoutType" placeholder="Run, Lift, HIIT" required /></label>
+          <label>Duration (min) <input name="durationMinutes" type="number" min="0" step="1" /></label>
+          <label>Calories Burned <input name="caloriesBurned" type="number" min="0" step="1" required /></label>
+          <label class="span-two">Notes <input name="notes" /></label>
+          <button type="submit" class="with-icon"><span class="material-symbols-rounded" aria-hidden="true">fitness_center</span>Add Workout</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Meal</th>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Cal</th>
+                <th>P</th>
+                <th>C</th>
+                <th>Fbr</th>
+                <th>Sug</th>
+                <th>Fat</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap top-gap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workout</th>
+                <th>Minutes</th>
+                <th>Calories</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="workoutsTableBody"></tbody>
+          </table>
+        </div>
+
+        <button id="completeDayBtn" class="primary complete-day-btn" type="button">Complete Day</button>
+      </section>
+      </main>
+    </div>
+
+    <p id="toast" class="toast"></p>
+
+    <script src="app.js"></script>
+  </body>
+</html>

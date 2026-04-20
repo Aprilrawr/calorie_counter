@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "date": "2026-04-18",
+    "goals": {
+      "calories": 1200,
+      "protein": 120,
+      "carbs": 140,
+      "fiber": 30,
+      "sugar": 40,
+      "fats": 50
+    },
+    "intake": {
+      "calories": 1650.45,
+      "protein": 57.12499999999999,
+      "carbs": 189.275,
+      "fiber": 7.9750000000000005,
+      "sugar": 76.57499999999999,
+      "fats": 72.875
+    },
+    "intakeMicronutrients": {
+      "biotin": 0,
+      "choline": 0,
+      "folate": 0,
+      "niacin": 0,
+      "pantothenic_acid": 0,
+      "riboflavin": 0,
+      "thiamin": 0,
+      "vitamin_a": 0,
+      "vitamin_b6": 0,
+      "vitamin_b12": 0,
+      "vitamin_c": 0,
+      "vitamin_d": 0,
+      "vitamin_e": 0,
+      "vitamin_k": 0,
+      "arsenic": 0,
+      "boron": 0,
+      "calcium": 420,
+      "chloride": 0,
+      "chromium": 0,
+      "copper": 0,
+      "fluoride": 0,
+      "iodine": 0,
+      "iron": 9.95,
+      "magnesium": 0,
+      "manganese": 0,
+      "molybdenum": 0,
+      "nickel": 0,
+      "phosphorus": 0,
+      "potassium": 752.75,
+      "selenium": 0,
+      "silicon": 0,
+      "sodium": 1620.9,
+      "sulfate": 0,
+      "vanadium": 0,
+      "zinc": 0,
+      "cholesterol": 716.9
+    },
+    "burned": {
+      "workouts": 350,
+      "steps": 240,
+      "total": 590,
+      "stepCount": 6000
+    },
+    "remaining": {
+      "calories": 139.54999999999995,
+      "protein": 62.87500000000001,
+      "carbs": -49.275000000000006,
+      "fiber": 22.025,
+      "sugar": -36.57499999999999,
+      "fats": -22.875
+    },
+    "completed_at": "2026-04-19T05:00:59.966Z",
+    "source_counts": {
+      "logs": 6,
+      "workouts": 1,
+      "hasSteps": true
+    }
+  },
+  {
+    "id": 2,
+    "date": "2026-04-19",
+    "goals": {
+      "calories": 1200,
+      "protein": 120,
+      "carbs": 140,
+      "fiber": 30,
+      "sugar": 40,
+      "fats": 50
+    },
+    "intake": {
+      "calories": 1994,
+      "protein": 78,
+      "carbs": 252.5,
+      "fiber": 18.5,
+      "sugar": 68,
+      "fats": 78.05
+    },
+    "intakeMicronutrients": {
+      "biotin": 0,
+      "choline": 0,
+      "folate": 70,
+      "niacin": 0,
+      "pantothenic_acid": 1,
+      "riboflavin": 0,
+      "thiamin": 0.35,
+      "vitamin_a": 0,
+      "vitamin_b6": 0.2,
+      "vitamin_b12": 0,
+      "vitamin_c": 1000,
+      "vitamin_d": 0,
+      "vitamin_e": 0,
+      "vitamin_k": 0,
+      "arsenic": 0,
+      "boron": 0,
+      "calcium": 1122.5,
+      "chloride": 0,
+      "chromium": 0,
+      "copper": 0.46,
+      "fluoride": 0,
+      "iodine": 0,
+      "iron": 9.55,
+      "magnesium": 100,
+      "manganese": 2.3,
+      "molybdenum": 54,
+      "nickel": 0,
+      "phosphorus": 250,
+      "potassium": 1440,
+      "selenium": 60,
+      "silicon": 0,
+      "sodium": 2650,
+      "sulfate": 0,
+      "vanadium": 0,
+      "zinc": 2.5,
+      "cholesterol": 99
+    },
+    "burned": {
+      "workouts": 1078,
+      "steps": 152,
+      "total": 1230,
+      "stepCount": 3800
+    },
+    "remaining": {
+      "calories": 436,
+      "protein": 42,
+      "carbs": -112.5,
+      "fiber": 11.5,
+      "sugar": -28,
+      "fats": -28.049999999999997
+    },
+    "completed_at": "2026-04-20T03:09:50.083Z",
+    "source_counts": {
+      "logs": 7,
+      "workouts": 1,
+      "hasSteps": true
+    }
+  }
+]
